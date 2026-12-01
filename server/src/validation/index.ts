@@ -40,21 +40,20 @@ const signupValidation = [
     .notEmpty()
     .withMessage("Password field cannot be empty"),
 
-    (req: Request, res: Response, next: NextFunction) => {
-      const errors = validationResult(req);
+  (req: Request, res: Response, next: NextFunction) => {
+    const errors = validationResult(req);
 
-      if(!errors.isEmpty()) {
-        return res.status(400).json({
-          errors: errors.array()
-        })
-      }
-
-      next()
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        errors: errors.array(),
+      });
     }
+
+    next();
+  },
 ];
 
 const loginValidation = [
-
   // Validate email
   body("email")
     .isString()
@@ -72,18 +71,78 @@ const loginValidation = [
     .notEmpty()
     .withMessage("Password field cannot be empty"),
 
-    (req: Request, res: Response, next: NextFunction) => {
-      const errors = validationResult(req);
+  (req: Request, res: Response, next: NextFunction) => {
+    const errors = validationResult(req);
 
-      if(!errors.isEmpty()) {
-        return res.status(400).json({
-          errors: errors.array()
-        })
-      }
-
-      next()
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        errors: errors.array(),
+      });
     }
+
+    next();
+  },
 ];
 
+const addPropertyValidation = [
+  // Validate title
+  body("title")
+    .isString()
+    .trim()
+    .notEmpty()
+    .withMessage("Proptery Title field cannot be empty"),
 
-export  { signupValidation, loginValidation }
+ // Validate description
+  body("description")
+    .isString()
+    .trim()
+    .notEmpty()
+    .withMessage("Property description field cannot be empty"),
+
+  // Validate property type
+  body("propertyType")
+    .isString()
+    .trim()
+    .notEmpty()
+    .withMessage("Property Type field cannot be empty"),
+
+  // Validate price
+  body("price")
+    .isNumeric()
+    .trim()
+    .notEmpty()
+    .withMessage("Property Type field cannot be empty"),
+
+  // Validate address
+  body("address")
+    .isString()
+    .trim()
+    .notEmpty()
+    .withMessage("Property Address field cannot be empty"),
+
+  body("city")
+    .isString()
+    .trim()
+    .notEmpty()
+    .withMessage("Property City field cannot be empty"),
+
+  body("state")
+    .isString()
+    .trim()
+    .notEmpty()
+    .withMessage("Property State field cannot be empty"),
+
+  (req: Request, res: Response, next: NextFunction) => {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        errors: errors.array(),
+      });
+    }
+
+    next();
+  },
+];
+
+export { signupValidation, loginValidation, addPropertyValidation };

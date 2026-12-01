@@ -10,6 +10,7 @@ import { errorHandler } from "./middleware/error.js";
 
 // Import the authRoutes module
 import authRoutes from "./route/authRoutes.js";
+import propertyRoutes from "./route/propertyRoutes.js";
 
 // Initialize dotenv configuration
 dotenv.config();
@@ -34,6 +35,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // API MIDDLEWARE ROUTES
 app.use("/api/auth", authRoutes);
+app.use("/api/property", propertyRoutes);
 
 // Health-check endpoint
 app.get("/api/health", (req, res) => {
