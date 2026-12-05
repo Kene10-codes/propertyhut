@@ -51,7 +51,6 @@ async function login(req: Request, res: Response) {
     const tokens = await createSession(user);
 
     res.cookie("refreshToken", tokens.refreshToken, refreshCookieOptions);
-
     successResponse(res, "Logged in successfully", 200, {
       accessToken: tokens.accessToken,
       id: user._id.toString(),

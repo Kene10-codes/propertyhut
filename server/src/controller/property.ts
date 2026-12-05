@@ -31,3 +31,17 @@ export async function addProperty(req: Request, res: Response) {
     errorResponse(res, "Failed to add property", 500);
   }
 }
+
+// GET ALL PROPERTIES
+export async function getAllProperties(req: Request, res: Response) {
+  try {
+    let page: number = parseInt(req.query.page as string) || 1;
+    let limit: number = parseInt(req.query.limit as string) || 10;
+    const skip : number = (page - 1) * limit;
+    const properties = await Property.find().sort({ createdAt: -1 }).populate("owner", "firstName lastName email role").skip(skip).limit(limit);
+    successResponse(res, "Properties retrieved successfully", 200, properties);
+  } catch (error) {
+    console.error("Error retrieving properties:", error);
+    errorResponse(res, "Failed to retrieve properties", 500);
+  }
+}
