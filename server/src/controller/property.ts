@@ -170,9 +170,3 @@ export async function getPropertiesByStatus(req: Request, res: Response) {
     });
 }
 
-// UPDATE ONE PROPERTY FIELD
-// export async function updatePropertyField(req: Request, res: Response) {
-//   const { id } = req.params;
-//   const { field, value } = req.body;
-//   if (!id || !field || !value) {
-//   }
